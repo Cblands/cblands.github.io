@@ -14,6 +14,10 @@ html, body {
     margin: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 .main-body {
     background: #66ccff;
     font-family: Roboto, sans-serif;
@@ -30,6 +34,7 @@ html, body {
     background-color: #222;
     box-shadow: 0px 0px 6px 1px #222;
     border-radius: 6px;
+    z-index: 1;
 }
 
 .resume-link {
@@ -38,11 +43,18 @@ html, body {
     color: #66ccff;
 }
 
+/* Page layout */
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+}
+
 /* Intro */
 .intro {
-    min-height: 100vh;
+    min-height: 70vh;
     box-sizing: border-box;
-    padding: 80px 15% 100px;
+    padding-top: 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -65,23 +77,100 @@ html, body {
 .intro-text {
     font-size: 20px;
     line-height: 1.5;
-    max-width: 720px;
-    margin: 10px 0;
+    margin: 25px 0 0;
 }
 
-.intro-edu {
-    font-size: 16px;
-    font-style: italic;
-    margin: 10px 0 0;
+/* Sections */
+.section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
 }
 
 .divider {
     width: 75%;
-    max-width: 720px;
-    margin: 25px 0;
+    margin: 15px auto 25px;
     box-shadow: 0px 0px 1px 0px black;
     background-color: #222;
     height: 2px;
+}
+
+.entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.entry-name {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.entry-date {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.entry-sub {
+    font-size: 16px;
+    font-style: italic;
+    margin: 4px 0 0;
+}
+
+.entry-text {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+}
+
+/* Role timeline, styled after the old nav dots */
+.timeline {
+    list-style: none;
+    margin: 20px 0 0 10px;
+    padding: 0;
+    border-left: 2px solid #444;
+}
+
+.role {
+    position: relative;
+    padding: 0 0 18px 26px;
+}
+
+.role:last-child {
+    padding-bottom: 0;
+}
+
+.role::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #222;
+    box-shadow: inset 0px 0px 6px 1px #666;
+}
+
+.role:first-child::before {
+    background-color: #66ccff;
+    border: 3px solid #222;
+    width: 12px;
+    height: 12px;
+}
+
+.role-name {
+    font-size: 19px;
+    font-weight: bold;
 }
 
 /* Footer styles */
@@ -116,15 +205,15 @@ html, body {
 }
 
 @media (max-width: 600px) {
-    .intro {
-        padding: 80px 8% 100px;
-    }
-
     .intro-name {
         font-size: 36px;
     }
 
     .intro-text {
         font-size: 18px;
+    }
+
+    .section-title {
+        font-size: 30px;
     }
 }
